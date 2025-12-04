@@ -1,0 +1,19 @@
+[project]
+name = "plaza-photocalls"
+version = "0.0.1"
+description = "📸 Plaza-Photocalls: A Django app for interactive photo uploads, AI-moderated approvals ✅, and real-time display on digital monitors 🖥️. Supports events with Telegram/Discord integrations 🔗 and S3 storage ☁️."
+authors = [
+    {name = "(gcca)", email = "plaza@gcca.dev"},
+]
+dependencies = ["Django>=6.0"]
+requires-python = ">=3.13"
+readme = "README.md"
+license = {text = "AGPL-3.0-only"}
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+
+[tool.pdm]
+distribution = true
