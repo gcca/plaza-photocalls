@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload List</title>
+</head>
+<body>
+    <h1>Upload List</h1>
+    <ul>
+        {% for upload in object_list %}
+        <li>
+            Text: {{ upload.text }}<br>
+            Created At: {{ upload.created_at }}<br>
+            Checked: {{ upload.checked }}<br>
+            <a href="{% url 'upload_edit' upload.pk %}">Edit Checked Status</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

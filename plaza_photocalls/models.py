@@ -1,8 +1,8 @@
-"""
-Models module for the plaza_photocalls app.
+"""Models module for the plaza_photocalls app.
 
 Defines database models for settings and uploads.
 """
+
 import django.db.models
 
 
@@ -25,3 +25,4 @@ class Upload(django.db.models.Model):
     photo = django.db.models.BinaryField()
     text = django.db.models.TextField()
     created_at = django.db.models.DateTimeField(auto_now_add=True)
+    checked = django.db.models.BooleanField(default=False)

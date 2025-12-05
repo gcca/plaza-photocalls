@@ -1,8 +1,8 @@
-"""
-Views module for the plaza_photocalls app.
+"""Views module for the plaza_photocalls app.
 
 Defines class-based views for handling photo uploads.
 """
+
 import django.views.generic
 
 import plaza_photocalls.forms
@@ -39,3 +39,25 @@ class UploadView(django.views.generic.FormView):
         )
         upload.save()
         return super().form_valid(form)
+
+
+class CheckUploadListView(django.views.generic.ListView):
+    """View for listing all uploads.
+
+    Displays a list of all Upload instances.
+    """
+
+    model = plaza_photocalls.models.Upload
+    template_name = "plaza_photocalls/upload_list.html"
+
+
+class CheckUploadEditView(django.views.generic.UpdateView):
+    """View for editing the checked status of an upload.
+
+    Allows updating the checked field for a specific Upload instance.
+    """
+
+    model = plaza_photocalls.models.Upload
+    fields = ["checked"]
+    template_name = "plaza_photocalls/upload_edit.html"
+    success_url = "/upload/list/"
