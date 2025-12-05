@@ -55,7 +55,3 @@ This is a Django app, so to use it in your Django project:
      python manage.py runserver
      ```
    - Access the upload view at `http://localhost:8000/photocalls/upload/`.
-
-## Models 📊
-
-### Class Diagram (Mermaid)
