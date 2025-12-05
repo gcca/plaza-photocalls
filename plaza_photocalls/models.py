@@ -14,8 +14,12 @@ class Setting(django.db.models.Model):
     Stores binary data for background and foreground layouts.
     """
 
+    name = django.db.models.CharField(max_length=100, db_index=True)
     layout_background = django.db.models.BinaryField()
     layout_foreground = django.db.models.BinaryField()
+    max_file_size = django.db.models.PositiveIntegerField(
+        default=1048576
+    )  # 1MB default
 
 
 class Upload(django.db.models.Model):

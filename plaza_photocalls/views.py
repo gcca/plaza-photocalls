@@ -5,6 +5,7 @@ Defines class-based views for handling photo uploads.
 
 from __future__ import annotations
 
+import lzma
 import typing
 
 import django.http
@@ -43,8 +44,16 @@ class UploadView(django.views.generic.FormView):
         """
         photo_file = form.cleaned_data["photo"]
         text: str = form.cleaned_data["text"]
+        photo_data = photo_file.read()
+        setting = plaza_photocalls.models.Setting.objects.get(name="default")
+        if len(photo_data) > setting.max_file_size:
+            form.add_error(
+                "photo", "File size exceeds the maximum allowed size."
+            )
+            return self.form_invalid(form)
+        compressed_photo = lzma.compress(photo_data, preset=lzma.PRESET_EXTREME)
         upload = plaza_photocalls.models.Upload(
-            photo=photo_file.read(), text=text
+            photo=compressed_photo, text=text
         )
         upload.save()
         return super().form_valid(form)
