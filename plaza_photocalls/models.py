@@ -1,3 +1,8 @@
+"""
+Models module for the plaza_photocalls app.
+
+Defines database models for settings and uploads.
+"""
 import django.db.models
 
 

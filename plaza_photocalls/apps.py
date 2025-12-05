@@ -1,3 +1,8 @@
+"""
+Configuration module for the plaza_photocalls Django app.
+
+Defines the app configuration, including default auto field and app name.
+"""
 import django.apps
 
 

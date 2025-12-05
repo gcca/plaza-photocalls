@@ -1,3 +1,8 @@
+"""
+Forms module for the plaza_photocalls app.
+
+Defines forms for handling user inputs, such as photo uploads.
+"""
 import django.forms
 
 

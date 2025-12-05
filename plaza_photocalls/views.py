@@ -1,3 +1,8 @@
+"""
+Views module for the plaza_photocalls app.
+
+Defines class-based views for handling photo uploads.
+"""
 import django.views.generic
 
 import plaza_photocalls.forms
