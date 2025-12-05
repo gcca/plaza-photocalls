@@ -3,6 +3,11 @@
 Defines class-based views for handling photo uploads.
 """
 
+from __future__ import annotations
+
+import typing
+
+import django.http
 import django.views.generic
 
 import plaza_photocalls.forms
@@ -16,11 +21,15 @@ class UploadView(django.views.generic.FormView):
     to the database.
     """
 
-    form_class = plaza_photocalls.forms.UploadForm
-    template_name = "plaza_photocalls/upload.html"
-    success_url = "/"
+    form_class: typing.Type[plaza_photocalls.forms.UploadForm] = (
+        plaza_photocalls.forms.UploadForm
+    )
+    template_name: str = "plaza_photocalls/upload.html"
+    success_url: str = "/"
 
-    def form_valid(self, form):
+    def form_valid(
+        self, form: plaza_photocalls.forms.UploadForm
+    ) -> django.http.HttpResponseRedirect:
         """Handle valid form submission.
 
         Reads the uploaded photo file, extracts the text, creates an Upload
@@ -33,7 +42,7 @@ class UploadView(django.views.generic.FormView):
             HttpResponseRedirect: Redirect to the success URL.
         """
         photo_file = form.cleaned_data["photo"]
-        text = form.cleaned_data["text"]
+        text: str = form.cleaned_data["text"]
         upload = plaza_photocalls.models.Upload(
             photo=photo_file.read(), text=text
         )
@@ -47,8 +56,10 @@ class CheckUploadListView(django.views.generic.ListView):
     Displays a list of all Upload instances.
     """
 
-    model = plaza_photocalls.models.Upload
-    template_name = "plaza_photocalls/upload_list.html"
+    model: typing.Type[plaza_photocalls.models.Upload] = (
+        plaza_photocalls.models.Upload
+    )
+    template_name: str = "plaza_photocalls/upload_list.html"
 
 
 class CheckUploadEditView(django.views.generic.UpdateView):
@@ -57,7 +68,9 @@ class CheckUploadEditView(django.views.generic.UpdateView):
     Allows updating the checked field for a specific Upload instance.
     """
 
-    model = plaza_photocalls.models.Upload
-    fields = ["checked"]
-    template_name = "plaza_photocalls/upload_edit.html"
-    success_url = "/upload/list/"
+    model: typing.Type[plaza_photocalls.models.Upload] = (
+        plaza_photocalls.models.Upload
+    )
+    fields: typing.List[str] = ["checked"]
+    template_name: str = "plaza_photocalls/upload_edit.html"
+    success_url: str = "/upload/list/"
